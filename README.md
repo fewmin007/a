@@ -12,7 +12,7 @@ Document reading, extraction, OCR, parsing, and interpretation happen locally in
 
 ## Development
 
-Requirements: Node.js 20 or newer.
+Requirements: Node.js 22 or newer.
 
 ```sh
 npm install
