@@ -17,7 +17,7 @@ export default function App() {
         <nav aria-label="Primary navigation">
           <NavLink to="/" end>Interpreter</NavLink>
           <NavLink to="/reference"><BookOpen aria-hidden="true" /> Code Reference</NavLink>
-          <a className="course-link" href="/course-cheat-sheet.html">
+          <a className="course-link" href={`${import.meta.env.BASE_URL}course-cheat-sheet.html`}>
             <GraduationCap aria-hidden="true" /> Go to Course
           </a>
         </nav>

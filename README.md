@@ -38,6 +38,10 @@ Output directory: `dist`
 
 The app uses static client-side routing and a relative Vite base. Configure a Pages SPA fallback to `index.html` if direct navigation to `/reference` is used. PDF.js and OCR assets are bundled under `public/pdf` and `public/tesseract`.
 
+## GitHub Pages
+
+The public repository deploys to `https://fewmin007.github.io/a/` through the workflow in `.github/workflows/deploy-pages.yml` on pushes to `main`. The workflow runs tests, lint, and the production build, then uploads `dist/` to GitHub Pages. It builds with `/a/` as the base path and copies `index.html` to `404.html` so the `/reference` route works when opened directly. Change `VITE_BASE_PATH` in the workflow if the repository name changes. PDF and OCR assets are bundled/served from this same site.
+
 ## Limits
 
 - Maximum file size: 25 MB per file.

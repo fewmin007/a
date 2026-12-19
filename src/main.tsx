@@ -4,9 +4,14 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
 
+const baseUrl = import.meta.env.BASE_URL
+const routerBasename = baseUrl.startsWith('/') && baseUrl !== '/'
+  ? baseUrl.replace(/\/+$/, '')
+  : undefined
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <App />
     </BrowserRouter>
   </StrictMode>,
