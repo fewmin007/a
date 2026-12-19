@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A navigable collection of the project-provided IDRS code reference pages." />
+    <title>IDRS Course Cheat Sheet</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172033;
+        background: #f1f5fb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; }
+      a { color: inherit; }
+      .hero {
+        padding: 32px max(24px, calc((100vw - 1440px) / 2));
+        color: #fff;
+        background: linear-gradient(120deg, #102a56, #1d4ed8 70%, #3b82f6);
+      }
+      .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+      .eyebrow { margin: 0 0 8px; color: #dbeafe; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; }
+      .hero-copy { max-width: 760px; margin: 12px 0 0; color: #e6efff; line-height: 1.6; }
+      .back-link {
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        border: 1px solid rgb(255 255 255 / 55%);
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        background: rgb(255 255 255 / 10%);
+      }
+      .back-link:hover { background: rgb(255 255 255 / 20%); }
+      .page-nav {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 20px;
+        border-bottom: 1px solid #dce3ee;
+        background: rgb(255 255 255 / 94%);
+        box-shadow: 0 4px 14px rgb(16 42 86 / 8%);
+        backdrop-filter: blur(12px);
+      }
+      .page-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      .page-nav a {
+        min-width: 104px;
+        padding: 10px 16px;
+        border: 1px solid #d5deeb;
+        border-radius: 999px;
+        color: #1e3a8a;
+        font-weight: 800;
+        text-align: center;
+        text-decoration: none;
+        background: #f4f7fc;
+        transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+      }
+      .page-nav a:hover { color: #fff; background: #1d4ed8; transform: translateY(-1px); }
+      .duplicate-control { display: grid; gap: 3px; justify-items: end; }
+      .duplicate-toggle { display: inline-flex; align-items: center; gap: 9px; color: #173b78; font-weight: 800; cursor: pointer; }
+      .duplicate-toggle input { width: 18px; height: 18px; accent-color: #1d4ed8; }
+      .duplicate-help, .duplicate-status { margin: 0; color: #667085; font-size: 12px; text-align: right; }
+      .duplicate-status { color: #344054; font-weight: 700; }
+      a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+      main { width: min(100% - 32px, 1480px); margin: 28px auto 48px; }
+      .page-section {
+        scroll-margin-top: 86px;
+        margin: 0 0 28px;
+        overflow: hidden;
+        border: 1px solid #d9e1ec;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 10px 26px rgb(16 42 86 / 7%);
+      }
+      .future-prompt {
+        margin-top: 32px;
+        padding: 22px 24px;
+        border: 1px solid #bfd2f3;
+        border-left: 5px solid #1d4ed8;
+        border-radius: 12px;
+        background: #edf4ff;
+        box-shadow: 0 8px 20px rgb(16 42 86 / 5%);
+      }
+      .future-prompt h2 { margin: 0 0 8px; color: #173b78; font-size: 20px; }
+      .future-prompt p { margin: 0; color: #344054; line-height: 1.65; }
+      .section-heading { padding: 20px 24px 16px; border-bottom: 1px solid #e6ebf2; }
+      .page-number {
+        display: inline-flex;
+        align-items: center;
+        margin: 0 0 9px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        color: #1d4ed8;
+        background: #eaf1ff;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+      }
+      h2 { margin: 0; color: #14213d; font-size: clamp(20px, 2.5vw, 26px); }
+      .source-name { margin: 6px 0 0; color: #667085; font-size: 13px; overflow-wrap: anywhere; }
+      iframe {
+        display: block;
+        width: 100%;
+        min-height: 760px;
+        border: 0;
+        background: #fff;
+      }
+      footer { padding: 18px 24px; color: #667085; font-size: 13px; text-align: center; }
+      @media (max-width: 640px) {
+        .hero { padding: 24px 18px; }
+        .hero-top { align-items: flex-start; flex-direction: column; }
+        .page-nav { align-items: flex-start; flex-direction: column; gap: 10px; padding: 10px 14px; }
+        .page-links { justify-content: flex-start; gap: 8px; }
+        .duplicate-control { justify-items: start; }
+        .duplicate-help, .duplicate-status { text-align: left; }
+        .page-nav a { min-width: 0; padding: 9px 13px; }
+        main { width: min(100% - 20px, 1480px); margin-top: 16px; }
+        .section-heading { padding: 16px; }
+        .future-prompt { padding: 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root { scroll-behavior: auto; }
+        .page-nav a { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">IDRS reference course</p>
+          <h1>Code Cheat Sheet</h1>
+          <p class="hero-copy">Browse the project-provided reference pages in one place. Select a page below to jump directly to it; each original page is shown in its own section with its content and layout preserved.</p>
+        </div>
+        <a class="back-link" href="./">Back to Interpreter</a>
+      </div>
+    </header>
+
+    <div class="page-nav">
+      <nav class="page-links" aria-label="Course page navigation">
+        <a href="#page-1">Page 1</a>
+        <a href="#page-2">Page 2</a>
+        <a href="#page-3">Page 3</a>
+      </nav>
+      <div class="duplicate-control">
+        <label class="duplicate-toggle" for="remove-duplicate-codes">
+          <input id="remove-duplicate-codes" type="checkbox" aria-describedby="duplicate-help" />
+          <span>Remove Duplicate Codes</span>
+        </label>
+        <p class="duplicate-help" id="duplicate-help">Keep the earliest page occurrence. Uncheck to restore everything.</p>
+        <p class="duplicate-status" id="duplicate-status" aria-live="polite">All original codes are visible.</p>
+      </div>
+    </div>
+
+    <main>
+      <section class="page-section" id="page-1" aria-labelledby="page-1-title">
+        <header class="section-heading">
+          <span class="page-number">Page 1</span>
+          <h2 id="page-1-title">Reason Codes IRM 21.6.7-1</h2>
+          <p class="source-name">Original file: gemini-code-1797709708136.html</p>
+        </header>
+        <iframe
+          title="Page 1: Reason Codes IRM 21.6.7-1"
+          src="./idrsCodes/gemini-code-1797709708136.html"
+          sandbox="allow-same-origin"
+        ></iframe>
+      </section>
+
+      <section class="page-section" id="page-2" aria-labelledby="page-2-title">
+        <header class="section-heading">
+          <span class="page-number">Page 2</span>
+          <h2 id="page-2-title">TC, RC, and SC Codes (RS 2011)</h2>
+          <p class="source-name">Original file: gemini-code-1797710048462.html</p>
+        </header>
+        <iframe
+          title="Page 2: TC, RC, and SC Codes (RS 2011)"
+          src="./idrsCodes/gemini-code-1797710048462.html"
+          sandbox="allow-same-origin"
+        ></iframe>
+      </section>
+
+      <section class="page-section" id="page-3" aria-labelledby="page-3-title">
+        <header class="section-heading">
+          <span class="page-number">Page 3</span>
+          <h2 id="page-3-title">Transaction Codes</h2>
+          <p class="source-name">Original file: gemini-code-1797710315416.html</p>
+        </header>
+        <iframe
+          title="Page 3: Transaction Codes"
+          src="./idrsCodes/gemini-code-1797710315416.html"
+          sandbox="allow-same-origin"
+        ></iframe>
+      </section>
+
+      <section class="future-prompt" aria-labelledby="future-prompt-title">
+        <h2 id="future-prompt-title">Future Modification Prompt</h2>
+        <p>Whenever a new HTML page or cheat sheet is added, include this same Remove Duplicate Codes checkbox. It should compare code numbers across every page in sequence, keep each code’s first occurrence on the earliest page, hide later occurrences without deleting content, and let users restore all original codes by unchecking the option.</p>
+      </section>
+    </main>
+
+    <footer>Reference aid only. Verify code meanings and procedures against current official IRS sources.</footer>
+    <script>
+      const sections = Array.from(document.querySelectorAll('.page-section'));
+      const frames = sections.map((section) => section.querySelector('iframe'));
+      const loadedFrames = new WeakSet();
+      const hiddenRows = new Map();
+      const modifiedCells = new Map();
+      const duplicateToggle = document.getElementById('remove-duplicate-codes');
+      const duplicateStatus = document.getElementById('duplicate-status');
+
+      const resizeFrame = (frame) => {
+        const content = frame.contentDocument;
+        if (!content?.documentElement || !content.body) return;
+        const documentHeight = Math.max(content.documentElement.scrollHeight, content.body.scrollHeight);
+        frame.style.height = `${documentHeight}px`;
+      };
+
+      function waitForFrame(frame) {
+        if (loadedFrames.has(frame)) return Promise.resolve();
+        return new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
+      }
+
+      function readCodeEntry(row) {
+        const table = row.closest('table');
+        if (table?.textContent?.includes('IDRS STATUS FOR CC STAUP')) return undefined;
+        if (row.querySelector(':scope > td table, :scope > th table')) return undefined;
+
+        const cells = Array.from(row.querySelectorAll(':scope > td, :scope > th'));
+        for (const cell of cells) {
+          const match = /^(\s*)(\d{1,5}(?:\s*[/,]\s*\d{1,5})*)\s*(?:[-–—:]|$)/.exec(cell.textContent ?? '');
+          if (!match) continue;
+          const codes = match[2].match(/\d{1,5}/g) ?? [];
+          if (codes.length > 0) {
+            return {
+              cell,
+              codes,
+              groupStart: match[1].length,
+              groupLength: match[2].length,
+              separator: match[2].includes(',') ? ', ' : '/',
+            };
+          }
+        }
+        return undefined;
+      }
+
+      function findTextPoint(root, targetOffset) {
+        const walker = root.ownerDocument.createTreeWalker(root, 4);
+        let remaining = targetOffset;
+        let node = walker.nextNode();
+        while (node) {
+          const length = node.nodeValue?.length ?? 0;
+          if (remaining <= length) return { node, offset: remaining };
+          remaining -= length;
+          node = walker.nextNode();
+        }
+        return undefined;
+      }
+
+      function replaceTextRange(root, start, end, replacement) {
+        const startPoint = findTextPoint(root, start);
+        const endPoint = findTextPoint(root, end);
+        if (!startPoint || !endPoint) return false;
+
+        const range = root.ownerDocument.createRange();
+        range.setStart(startPoint.node, startPoint.offset);
+        range.setEnd(endPoint.node, endPoint.offset);
+        range.deleteContents();
+        if (replacement) range.insertNode(root.ownerDocument.createTextNode(replacement));
+        return true;
+      }
+
+      function restoreOriginals() {
+        for (const [row, originalHidden] of hiddenRows) row.hidden = originalHidden;
+        hiddenRows.clear();
+        for (const [cell, originalHtml] of modifiedCells) cell.innerHTML = originalHtml;
+        modifiedCells.clear();
+      }
+
+      function applyDuplicateFilter() {
+        restoreOriginals();
+        const codesOnEarlierPages = new Set();
+        let hiddenCodeCount = 0;
+
+        sections.forEach((section) => {
+          const frame = section.querySelector('iframe');
+          const content = frame?.contentDocument;
+          if (!content) return;
+
+          const codesOnCurrentPage = new Set();
+          for (const row of content.querySelectorAll('tr')) {
+            const entry = readCodeEntry(row);
+            if (!entry) continue;
+
+            const duplicateCodes = entry.codes.filter((code) => codesOnEarlierPages.has(code));
+            const uniqueCodes = entry.codes.filter((code) => !codesOnEarlierPages.has(code));
+            if (duplicateCodes.length === entry.codes.length) {
+              if (!hiddenRows.has(row)) hiddenRows.set(row, row.hidden);
+              row.hidden = true;
+              hiddenCodeCount += duplicateCodes.length;
+            } else if (duplicateCodes.length > 0) {
+              if (!modifiedCells.has(entry.cell)) modifiedCells.set(entry.cell, entry.cell.innerHTML);
+              const start = entry.groupStart;
+              const end = start + entry.groupLength;
+              if (replaceTextRange(entry.cell, start, end, uniqueCodes.join(entry.separator))) {
+                hiddenCodeCount += duplicateCodes.length;
+              } else {
+                entry.cell.innerHTML = modifiedCells.get(entry.cell);
+                modifiedCells.delete(entry.cell);
+              }
+            }
+
+            entry.codes.forEach((code) => codesOnCurrentPage.add(code));
+          }
+          codesOnCurrentPage.forEach((code) => codesOnEarlierPages.add(code));
+        });
+
+        duplicateStatus.textContent = hiddenCodeCount === 0
+          ? 'No duplicate codes were found on later pages.'
+          : `Hidden ${hiddenCodeCount} duplicate code ${hiddenCodeCount === 1 ? 'occurrence' : 'occurrences'} from later pages.`;
+      }
+
+      frames.forEach((frame) => {
+        if (!frame) return;
+        frame.addEventListener('load', () => {
+          loadedFrames.add(frame);
+          resizeFrame(frame);
+        });
+        if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.URL !== 'about:blank') {
+          loadedFrames.add(frame);
+          resizeFrame(frame);
+        }
+      });
+
+      duplicateToggle.addEventListener('change', async () => {
+        if (!duplicateToggle.checked) {
+          restoreOriginals();
+          duplicateStatus.textContent = 'All original codes are visible.';
+          return;
+        }
+
+        duplicateToggle.disabled = true;
+        duplicateStatus.textContent = 'Checking pages in order...';
+        await Promise.all(frames.filter(Boolean).map(waitForFrame));
+        applyDuplicateFilter();
+        duplicateToggle.disabled = false;
+      });
+
+      window.addEventListener('resize', () => frames.forEach((frame) => frame && resizeFrame(frame)));
+    </script>
+  </body>
+</html>

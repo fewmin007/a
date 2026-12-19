@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>REASON CODES IRM 21.6.7-1</title>
+</head>
+<body>
+  <table border="0" cellpadding="2" cellspacing="0" width="100%">
+    <tr>
+      <td valign="top" width="50%">
+        <table border="0" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <td colspan="2"><b>TRANSACTION CODES</b></td>
+          </tr>
+          <tr>
+            <td width="15%">290</td>
+            <td>Increase tax (+)</td>
+          </tr>
+          <tr>
+            <td>291</td>
+            <td>Decrease tax (-)</td>
+          </tr>
+          <tr>
+            <td>160</td>
+            <td>Increase FTF penalty (+)</td>
+          </tr>
+          <tr>
+            <td>161</td>
+            <td>Decrease FTF penalty (-)</td>
+          </tr>
+          <tr>
+            <td>170</td>
+            <td>Increase ES penalty (+)</td>
+          </tr>
+          <tr>
+            <td>171</td>
+            <td>Decrease ES penalty (-)</td>
+          </tr>
+          <tr>
+            <td>270</td>
+            <td>Increase FTP penalty (+) [G- freeze]</td>
+          </tr>
+          <tr>
+            <td>271</td>
+            <td>Decrease FTP penalty (-) [[-I freeze]</td>
+          </tr>
+          <tr>
+            <td>340</td>
+            <td>Increase debit interest (+) [-I freeze]</td>
+          </tr>
+          <tr>
+            <td>341</td>
+            <td>Decrease debit interest (-) [-I freeze]</td>
+          </tr>
+          <tr>
+            <td>770</td>
+            <td>Increase credit interest (+) [I- freeze]</td>
+          </tr>
+          <tr>
+            <td>771</td>
+            <td>Decrease credit interest (-) [I- freeze]</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="0" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <td colspan="2"><b>REFERENCE NUMBERS</b></td>
+          </tr>
+          <tr>
+            <td width="15%">336</td>
+            <td>Additional Child Tax Credit F8812 (+/-)</td>
+          </tr>
+          <tr>
+            <td>764</td>
+            <td>Increase EITC (+)</td>
+          </tr>
+          <tr>
+            <td>765</td>
+            <td>Decrease EITC (-)</td>
+          </tr>
+          <tr>
+            <td>766</td>
+            <td>Form 2439, Form 4136, Offset Reversal (+)</td>
+          </tr>
+          <tr>
+            <td>767</td>
+            <td>Forms 2439 Form 4136 (-)</td>
+          </tr>
+          <tr>
+            <td>806</td>
+            <td>Increase withholding (+)</td>
+          </tr>
+          <tr>
+            <td>807</td>
+            <td>Decrease withholding (-)</td>
+          </tr>
+          <tr>
+            <td>808</td>
+            <td>Primary Injured Spouse Refund</td>
+          </tr>
+          <tr>
+            <td>809</td>
+            <td>Secondary Injured Spouse Refund</td>
+          </tr>
+          <tr>
+            <td>878</td>
+            <td>Primary Self-Employment Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>879</td>
+            <td>Secondary Self-Employment Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>883</td>
+            <td>Non-Conventional Fuels Credit (+/-)</td>
+          </tr>
+          <tr>
+            <td>884</td>
+            <td>Alcohol Fuels Credit (+/-)</td>
+          </tr>
+          <tr>
+            <td>885</td>
+            <td>Advanced EITC (+/-)</td>
+          </tr>
+          <tr>
+            <td>886</td>
+            <td>Taxable Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>887</td>
+            <td>Personal Exemptions (+/-)</td>
+          </tr>
+          <tr>
+            <td>888</td>
+            <td>Adjusted Gross Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>889</td>
+            <td>Self-Employment Tax (+/-)</td>
+          </tr>
+          <tr>
+            <td>891</td>
+            <td>Primary Unreported Tip Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>892</td>
+            <td>Secondary Unreported Tip Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>895</td>
+            <td>Primary Medicare Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>896</td>
+            <td>Secondary Medicare Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>898</td>
+            <td>Primary Medicare Tip Income (+/-)</td>
+          </tr>
+          <tr>
+            <td>899</td>
+            <td>Secondary Medicare Tip Income (+/-)</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="0" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <td colspan="2"><b>BLOCKING SERIES</b></td>
+          </tr>
+          <tr>
+            <td width="15%" valign="top">00</td>
+            <td>Adjustment documents includes original TC 150. Becomes new controlling DLN.</td>
+          </tr>
+          <tr>
+            <td valign="top">05</td>
+            <td>Normal, Non-refile, No TC 150, not controlling DLN.</td>
+          </tr>
+          <tr>
+            <td valign="top">18</td>
+            <td>Refile, Becomes Controlling DLN. Pulls TC 150.</td>
+          </tr>
+          <tr>
+            <td valign="top">77</td>
+            <td>Set Math Error (-G), Includes original TC 150.</td>
+          </tr>
+          <tr>
+            <td valign="top">78</td>
+            <td>Set Math Error, Becomes Controlling, Pulls TC 150</td>
+          </tr>
+          <tr>
+            <td valign="top">98</td>
+            <td>Disallowance, Becomes Controlling, Pulls TC 150.</td>
+          </tr>
+          <tr>
+            <td valign="top">99</td>
+            <td>Disallowance, Includes original TC 150.</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="0" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <td colspan="2"><b>SOURCE CODES</b></td>
+          </tr>
+          <tr>
+            <td width="10%">0</td>
+            <td>Suppressed, nothing prints on the notice.</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>As you requested, we changed your account...</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>We changed your account to correct your...</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Because of recent tax law changes, we changed...</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>We changed your return to correct IRS error...</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>We changed your return requested carryback...</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>You made a mistake; we corrected the error...</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>All or part of your refund offset is being reversed...</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="0" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <td colspan="2"><b>PRIORITY CODES</b></td>
+          </tr>
+          <tr>
+            <td width="10%" valign="top">1</td>
+            <td>Used with a -L freeze and when both PC 1 and PC 8 are needed.</td>
+          </tr>
+          <tr>
+            <td valign="top">3</td>
+            <td>IRS initiated adjustment when considering the 45-day interest free period.</td>
+          </tr>
+          <tr>
+            <td valign="top">5</td>
+            <td>Use with TC 290 .00 to force post accruals of unrestricted FTP penalty and/or interest.</td>
+          </tr>
+          <tr>
+            <td valign="top">6</td>
+            <td>Use to release math error freeze (-G) when TP agrees to math error.</td>
+          </tr>
+          <tr>
+            <td valign="top">7</td>
+            <td>Use to set unsubstantiated math error protest freeze to send to Exam.</td>
+          </tr>
+          <tr>
+            <td valign="top">8</td>
+            <td>Use when inputting an adjustment within $10 of a prior adjustment; When EITC is increased and prior TC 290 on account; or When adjusting withholding and a TC 17X is posted.</td>
+          </tr>
+        </table>
+      </td>
+
+      <td valign="top" width="50%">
+        <table border="1" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <th colspan="2" align="left">TRANSACTION CODE 971 Action Codes (Trans Date)</th>
+          </tr>
+          <tr>
+            <td width="12%">001</td>
+            <td>TC150 to another tin/tax period (RRD)</td>
+          </tr>
+          <tr>
+            <td>002</td>
+            <td>Amended/duplicate to another tin/tax period (23C date of 976/977)</td>
+          </tr>
+          <tr>
+            <td>003</td>
+            <td>Reinput return from wrong tin/tax period</td>
+          </tr>
+          <tr>
+            <td>010</td>
+            <td>Amended return forwarded to Adjustments</td>
+          </tr>
+          <tr>
+            <td>011</td>
+            <td>Non-receipt of refund check</td>
+          </tr>
+          <tr>
+            <td>013</td>
+            <td>Amended return forwarded to Exam</td>
+          </tr>
+          <tr>
+            <td>014</td>
+            <td>Amended return forwarded to Statute</td>
+          </tr>
+          <tr>
+            <td>015</td>
+            <td>Amended return forwarded to AUR</td>
+          </tr>
+          <tr>
+            <td>017</td>
+            <td>For cross-reference, indicating that a return has posted to another TIN/MFT/TXPD (Receive dt of return)</td>
+          </tr>
+          <tr>
+            <td>030</td>
+            <td>TC 848/849 refund reversal xref (23C date of 846/840)</td>
+          </tr>
+          <tr>
+            <td>035</td>
+            <td>Failure to Pay 1% trigger</td>
+          </tr>
+          <tr>
+            <td>037</td>
+            <td>Manual Refund Cross Reference TIN or Address</td>
+          </tr>
+          <tr>
+            <td>043</td>
+            <td>Pending installment agreement</td>
+          </tr>
+          <tr>
+            <td>063</td>
+            <td>New installment agreement</td>
+          </tr>
+          <tr>
+            <td>071</td>
+            <td>DMF injured spouse claim (receive date of claim)</td>
+          </tr>
+          <tr>
+            <td>112</td>
+            <td>AOTC, CTC, or EITC retroactive claims - allowed or disallowed</td>
+          </tr>
+          <tr>
+            <td>262</td>
+            <td>Maximum Failure to Pay Penalty assessed</td>
+          </tr>
+          <tr>
+            <td>270</td>
+            <td>Incomplete claim returned to taxpayer (date of claim)</td>
+          </tr>
+          <tr>
+            <td>522</td>
+            <td>ID theft Initial allegation/suspicion OR documentation rec'd</td>
+          </tr>
+          <tr>
+            <td>501</td>
+            <td>ID theft TP identified and impact on tax administration</td>
+          </tr>
+          <tr>
+            <td>504</td>
+            <td>ID theft TP identified and tax impact is unknown</td>
+          </tr>
+          <tr>
+            <td>505</td>
+            <td>ID theft IRS notified the taxpayer of data loss incident</td>
+          </tr>
+          <tr>
+            <td>506</td>
+            <td>ID theft IRS identified and impact on tax administration</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="1" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <th colspan="2" align="left">TRANSACTION CODE 971 Action Codes for TPP &amp; AQC</th>
+          </tr>
+          <tr>
+            <td width="12%"><b>TPP:</b></td>
+            <td><b>Taxpayer Protection Program - IRM 25.25.6</b></td>
+          </tr>
+          <tr>
+            <td>111</td>
+            <td>Return w/ matching DLN identified as IDT and moved to MFT 32</td>
+          </tr>
+          <tr>
+            <td>121</td>
+            <td>Potential IDT case selected by TPP before return posts (used prior to 2017)</td>
+          </tr>
+          <tr>
+            <td>123</td>
+            <td>Used by RIVO to give more information (TPP letter, etc.)</td>
+          </tr>
+          <tr>
+            <td>124</td>
+            <td>Potential IDT case selected by TPP before return posts (used 2017 to present)</td>
+          </tr>
+          <tr>
+            <td>129</td>
+            <td>Potential IDT case selected by TPP after return posts</td>
+          </tr>
+          <tr>
+            <td><b>AQC:</b></td>
+            <td><b>Automated Questionable Credit Program - IRM 25.25.7</b></td>
+          </tr>
+          <tr>
+            <td>122</td>
+            <td>Selected for review after posting for withholding and/or credits</td>
+          </tr>
+          <tr>
+            <td>128</td>
+            <td>Freezes ACA Exposure amount</td>
+          </tr>
+          <tr>
+            <td>140</td>
+            <td>Account marked for potential illegal tax promotion</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="1" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <th colspan="3" align="left">IDRS STATUS FOR CC STAUP</th>
+          </tr>
+          <tr>
+            <td>STATUS</td>
+            <td>STAUPS</td>
+            <td>Notice</td>
+          </tr>
+          <tr>
+            <td>19/21</td>
+            <td>20 XX</td>
+            <td>CP 21/14/11a</td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td>56 XX</td>
+            <td>CP 501</td>
+          </tr>
+          <tr>
+            <td>56</td>
+            <td>58 XX</td>
+            <td>CP 503</td>
+          </tr>
+          <tr>
+            <td>58</td>
+            <td>22 XX</td>
+            <td>CP 504</td>
+          </tr>
+          <tr>
+            <td>22/24/26</td>
+            <td></td>
+            <td>TDI status</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="0" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <td colspan="2"><b>SOURCE DOCUMENT - SD</b></td>
+          </tr>
+          <tr>
+            <td width="10%">Y</td>
+            <td>Paper documents attached to label.</td>
+          </tr>
+          <tr>
+            <td>N</td>
+            <td>No input documents. Nothing attached to label.</td>
+          </tr>
+          <tr>
+            <td>R</td>
+            <td>Documents have been recharged to another area.</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="0" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <td colspan="2"><b>HOLD CODES</b></td>
+          </tr>
+          <tr>
+            <td width="10%">0</td>
+            <td>No other HC applies.</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Holds refund, allows adjustment notice.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Holds refund delays adjustment notice.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Stops adjustment notice, allows refund.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Stops notice forever, holds refund.</td>
+          </tr>
+        </table>
+
+        <br>
+
+        <table border="0" cellpadding="1" cellspacing="0" width="100%">
+          <tr>
+            <td width="50%"><b>REASON CODES<br>IRM 21.6.7-1</b></td>
+            <td width="50%" valign="bottom" align="right"><b>Revised 03/30/2020</b></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
