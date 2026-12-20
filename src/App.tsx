@@ -2,8 +2,11 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import { BookOpen, GraduationCap, ShieldCheck } from 'lucide-react'
 import { InterpreterPage } from './pages/InterpreterPage'
 import { ReferencePage } from './pages/ReferencePage'
+import { getStandaloneAssets } from './lib/standaloneAssets'
 
 export default function App() {
+  const standaloneAssets = getStandaloneAssets()
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -11,13 +14,18 @@ export default function App() {
           <ShieldCheck aria-hidden="true" />
           <div>
             <strong>IRS Transaction Code Explainer</strong>
-            <span>Reference aid - local browser processing</span>
+            <span>{standaloneAssets ? 'Standalone file - processed in this browser' : 'Reference aid - local browser processing'}</span>
           </div>
         </div>
         <nav aria-label="Primary navigation">
           <NavLink to="/" end>Interpreter</NavLink>
           <NavLink to="/reference"><BookOpen aria-hidden="true" /> Code Reference</NavLink>
-          <a className="course-link" href={`${import.meta.env.BASE_URL}course-cheat-sheet.html`}>
+          <a
+            className="course-link"
+            href={standaloneAssets?.courseUrl ?? `${import.meta.env.BASE_URL}course-cheat-sheet.html`}
+            target={standaloneAssets ? '_blank' : undefined}
+            rel={standaloneAssets ? 'noreferrer' : undefined}
+          >
             <GraduationCap aria-hidden="true" /> Go to Course
           </a>
         </nav>

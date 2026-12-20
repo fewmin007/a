@@ -261,7 +261,7 @@ export function InterpreterPage() {
                 <h2 id="input-heading">Add account-screen content</h2>
                 <p>Use pasted text, one or more files, or both.</p>
               </div>
-              <span className="privacy-note"><strong>Private by design</strong> · processed in this browser only</span>
+              <span className="privacy-note"><strong>Local processing</strong> · files and text are not uploaded or saved by this app</span>
             </div>
             <div className="input-options">
               <div className="paste-input">

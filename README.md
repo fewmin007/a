@@ -30,6 +30,10 @@ npm run preview
 
 The production output is `dist/`.
 
+## Standalone HTML
+
+Run `npm run build:standalone` to generate `temp/hello.html`. It embeds the app, local reference data, PDF.js, English OCR assets, and the course cheat sheet into one file. It is large and requires a browser that permits JavaScript and Web Workers from a local HTML file. Some managed environments block these features; do not bypass device restrictions. Ask agency IT/security to approve and test it before using sensitive information.
+
 ## Cloudflare Pages
 
 Build command: `npm run build`

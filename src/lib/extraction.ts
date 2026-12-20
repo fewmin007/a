@@ -1,4 +1,5 @@
 import type { ExtractionWarning } from '../types'
+import { getStandaloneAssets } from './standaloneAssets'
 
 export interface ExtractedSource {
   name: string
@@ -48,7 +49,8 @@ function meaningfulPdfText(text: string): boolean {
 export async function extractPdf(file: File, options: ExtractionOptions = {}): Promise<ExtractedSource> {
   throwIfCancelled(options.signal)
   const pdfjs = await import('pdfjs-dist')
-  pdfjs.GlobalWorkerOptions.workerSrc = `${import.meta.env.BASE_URL}pdf/pdf.worker.min.mjs`
+  pdfjs.GlobalWorkerOptions.workerSrc = getStandaloneAssets()?.pdfWorkerUrl
+    ?? `${import.meta.env.BASE_URL}pdf/pdf.worker.min.mjs`
   const data = new Uint8Array(await file.arrayBuffer())
   const loadingTask = pdfjs.getDocument({ data })
   const document = await loadingTask.promise
@@ -90,7 +92,8 @@ export async function extractPdf(file: File, options: ExtractionOptions = {}): P
 
 async function extractPdfWithOcr(file: File, options: ExtractionOptions): Promise<ExtractedSource> {
   const pdfjs = await import('pdfjs-dist')
-  pdfjs.GlobalWorkerOptions.workerSrc = `${import.meta.env.BASE_URL}pdf/pdf.worker.min.mjs`
+  pdfjs.GlobalWorkerOptions.workerSrc = getStandaloneAssets()?.pdfWorkerUrl
+    ?? `${import.meta.env.BASE_URL}pdf/pdf.worker.min.mjs`
   const data = new Uint8Array(await file.arrayBuffer())
   const loadingTask = pdfjs.getDocument({ data })
   const document = await loadingTask.promise
@@ -130,17 +133,34 @@ async function extractPdfWithOcr(file: File, options: ExtractionOptions): Promis
 
 async function createLocalOcrWorker() {
   const base = import.meta.env.BASE_URL
+  const standaloneAssets = getStandaloneAssets()
   try {
     const { createWorker } = await import('tesseract.js')
-    return await createWorker('eng', undefined, {
-      workerPath: `${base}tesseract/worker.min.js`,
-      corePath: `${base}tesseract/tesseract-core-lstm.wasm.js`,
-      langPath: `${base}tesseract/lang/`,
+    const language = standaloneAssets
+      ? [{
+          code: 'eng',
+          data: base64ToBytes(standaloneAssets.englishTrainedDataGzipBase64),
+        }]
+      : 'eng'
+    return await createWorker(language, undefined, {
+      workerPath: standaloneAssets?.tesseractWorkerUrl ?? `${base}tesseract/worker.min.js`,
+      corePath: standaloneAssets?.tesseractCoreUrl ?? `${base}tesseract/tesseract-core-lstm.wasm.js`,
+      langPath: standaloneAssets ? 'data:,' : `${base}tesseract/lang/`,
       gzip: true,
+      ...(standaloneAssets ? { cacheMethod: 'none' } : {}),
     })
   } catch {
     throw new Error('Could not start local English OCR. Check that the app’s OCR assets loaded, then reload and try again.')
   }
+}
+
+function base64ToBytes(value: string): Uint8Array {
+  const binary = atob(value)
+  const bytes = new Uint8Array(binary.length)
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index)
+  }
+  return bytes
 }
 
 export async function extractImage(file: File, options: ExtractionOptions = {}): Promise<ExtractedSource> {

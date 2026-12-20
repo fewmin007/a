@@ -154,6 +154,8 @@
         <a href="#page-1">Page 1</a>
         <a href="#page-2">Page 2</a>
         <a href="#page-3">Page 3</a>
+        <a href="#page-4">Page 4</a>
+        <a href="#page-5">Page 5</a>
       </nav>
       <div class="duplicate-control">
         <label class="duplicate-toggle" for="remove-duplicate-codes">
@@ -205,9 +207,35 @@
         ></iframe>
       </section>
 
+      <section class="page-section" id="page-4" aria-labelledby="page-4-title">
+        <header class="section-heading">
+          <span class="page-number">Page 4</span>
+          <h2 id="page-4-title">Commonly Sent Letters</h2>
+          <p class="source-name">Original file: gemini-code-1797744504980.html</p>
+        </header>
+        <iframe
+          title="Page 4: Commonly Sent Letters"
+          src="./idrsCodes/gemini-code-1797744504980.html"
+          sandbox="allow-same-origin"
+        ></iframe>
+      </section>
+
+      <section class="page-section" id="page-5" aria-labelledby="page-5-title">
+        <header class="section-heading">
+          <span class="page-number">Page 5</span>
+          <h2 id="page-5-title">Freeze Codes / Status Codes (SC)</h2>
+          <p class="source-name">Original file: gemini-code-1797744541446.html</p>
+        </header>
+        <iframe
+          title="Page 5: Freeze Codes / Status Codes (SC)"
+          src="./idrsCodes/gemini-code-1797744541446.html"
+          sandbox="allow-same-origin"
+        ></iframe>
+      </section>
+
       <section class="future-prompt" aria-labelledby="future-prompt-title">
         <h2 id="future-prompt-title">Future Modification Prompt</h2>
-        <p>Whenever a new HTML page or cheat sheet is added, include this same Remove Duplicate Codes checkbox. It should compare code numbers across every page in sequence, keep each code’s first occurrence on the earliest page, hide later occurrences without deleting content, and let users restore all original codes by unchecking the option.</p>
+        <p>Whenever new HTML pages are added, append them in natural filename order and give each its next Page number. The Remove Duplicate Codes checkbox should compare code entries exactly across earlier pages, preserve leading zeros, ignore numbers found only in descriptions or dates, and hide only repeated codes in mixed-code rows. Repeats confined to one page remain visible. Unchecking the option must restore all original content.</p>
       </section>
     </main>
 
@@ -238,22 +266,29 @@
         if (table?.textContent?.includes('IDRS STATUS FOR CC STAUP')) return undefined;
         if (row.querySelector(':scope > td table, :scope > th table')) return undefined;
 
-        const cells = Array.from(row.querySelectorAll(':scope > td, :scope > th'));
-        for (const cell of cells) {
-          const match = /^(\s*)(\d{1,5}(?:\s*[/,]\s*\d{1,5})*)\s*(?:[-–—:]|$)/.exec(cell.textContent ?? '');
-          if (!match) continue;
-          const codes = match[2].match(/\d{1,5}/g) ?? [];
-          if (codes.length > 0) {
-            return {
-              cell,
-              codes,
-              groupStart: match[1].length,
-              groupLength: match[2].length,
-              separator: match[2].includes(',') ? ', ' : '/',
-            };
-          }
+        const cell = Array.from(row.querySelectorAll(':scope > td, :scope > th'))
+          .find((candidate) => (candidate.textContent ?? '').trim().length > 0);
+        if (!cell) return undefined;
+
+        const text = cell.textContent ?? '';
+        const trimmedText = text.trim();
+        if (/^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b/.test(trimmedText)
+          || /^\d{3,4}\s*[-–—]\s*\d{2,4}\b/.test(trimmedText)) {
+          return undefined;
         }
-        return undefined;
+
+        const match = /^(\s*)(\d{1,5}[A-Za-z]?(?:\s*[/,]\s*\d{1,5}[A-Za-z]?)*)\s*(?:[-–—:]|$)/.exec(text);
+        if (!match) return undefined;
+
+        const codes = match[2].match(/\d{1,5}[A-Za-z]?/g) ?? [];
+        if (codes.length === 0) return undefined;
+        return {
+          cell,
+          codes,
+          groupStart: match[1].length,
+          groupLength: match[2].length,
+          separator: match[2].includes(',') ? ', ' : '/',
+        };
       }
 
       function findTextPoint(root, targetOffset) {
